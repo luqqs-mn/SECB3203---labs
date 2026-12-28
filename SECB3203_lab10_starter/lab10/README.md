@@ -1,6 +1,6 @@
 # SECB3203 Lab 10 - Visualization
 
-Student: <name, matric no>
+Student: Muhammad Luqman Bin Mohd Azmi, A24CS0138
 
 ## Setup
     python -m venv .venv
@@ -20,4 +20,6 @@ Student: <name, matric no>
 - `AI_USE_LOG.md` : my AI prompt log (or nil return)
 
 ## Notes
-All data are synthetic. Write here one thing you changed after looking at your own figure.
+All data are synthetic.
+
+One thing I changed after looking at my own figure: when I first ran `make_figures.py` it failed with `KeyError: 'gc'` because I had guessed the column name for GC content. Inspecting `data/qc_records.csv` showed the real column is `gc_percent`, so I updated the histogram call to `plot_gc_histogram(qc["gc_percent"], ax=ax)`. After regenerating, `results/gc_hist.png` shows the GC distribution correctly and the x label reads "GC content (%)".
